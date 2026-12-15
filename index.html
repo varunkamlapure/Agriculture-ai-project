@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123d2b">
+<title>काय पेरावे? | AgriSathi</title>
+<style>
+:root{--forest:#123d2b;--green:#1d754b;--lime:#c8ef85;--cream:#f6f7ef;--ink:#193329;--muted:#718078;--line:#e2e9df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+.top{background:var(--forest);color:white;padding:22px 20px 76px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff20;border-radius:50%;right:-90px;top:-150px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+.nav,.hero,.main{max-width:1050px;margin:auto;position:relative;z-index:1}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.3px}
+.logo-mark{width:38px;height:38px;border-radius:13px;background:var(--lime);color:var(--forest);display:grid;place-items:center;font-size:22px}
+.tag{font-size:12px;color:#d4e7d9;border:1px solid #ffffff35;border-radius:30px;padding:7px 11px}
+.hero{padding-top:42px}
+.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-1.5px;margin:13px 0 12px;max-width:680px}
+.hero p{color:#d6e5db;max-width:570px;line-height:1.7;margin:0;font-size:15px}
+.main{margin-top:-42px;padding:0 18px 44px}
+.workspace{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(280px,.75fr);gap:18px;align-items:start}
+.card{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:0 15px 45px #153b2410}
+.form-card{padding:25px}
+.card-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+h2{font-size:21px;margin:0 0 5px;letter-spacing:-.4px}
+.desc{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.step{background:#edf7e9;color:var(--green);border-radius:10px;padding:7px 10px;font-size:11px;font-weight:850;white-space:nowrap}
+.field{margin:17px 0}
+label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:800;margin-bottom:8px}
+.hint{font-size:11px;color:#8a9990;font-weight:500}
+input,select{width:100%;border:1px solid #d8e2d9;border-radius:13px;background:#fbfdfb;padding:14px 13px;font:inherit;color:var(--ink);outline:none}
+input:focus,select:focus{border-color:#58a876;box-shadow:0 0 0 3px #dff1e3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.submit{width:100%;border:0;border-radius:14px;padding:16px;background:var(--green);color:white;font-size:15px;font-weight:850;cursor:pointer;box-shadow:0 8px 18px #1d754b30;transition:.2s}
+.submit:hover{background:var(--forest);transform:translateY(-1px)}
+.side{padding:23px;background:#eaf2e8;min-height:100%}
+.side-icon{width:46px;height:46px;border-radius:15px;background:white;display:grid;place-items:center;font-size:23px;margin-bottom:15px}
+.side h3{font-size:18px;margin:0 0 8px}
+.side p{font-size:13px;color:#617468;line-height:1.65;margin:0}
+.tip-list{margin-top:20px;display:grid;gap:12px}
+.tip{display:flex;gap:10px;font-size:12px;line-height:1.45;color:#496052}
+.tick{width:21px;height:21px;flex:0 0 21px;border-radius:50%;background:#d6eacb;color:#286340;display:grid;place-items:center;font-weight:900}
+#error{font-size:13px;color:#b42318;margin-top:12px}
+#results{display:none;margin-top:20px}
+.result-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.result-label{font-size:11px;font-weight:850;color:var(--green);letter-spacing:1.1px}
+.recommend{background:var(--forest);color:white;border-radius:20px;padding:20px;margin-bottom:13px;position:relative;overflow:hidden}
+.recommend:after{content:"🌿";position:absolute;font-size:88px;right:10px;bottom:-22px;opacity:.13}
+.recommend small{color:var(--lime);font-weight:800;letter-spacing:1px}
+.recommend h3{font-size:27px;margin:7px 0 5px}
+.recommend p{font-size:13px;color:#d5e5d9;line-height:1.55;margin:0;max-width:80%}
+.score{display:inline-block;background:#e7f5d9;color:#285a36;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:850;margin-top:12px}
+.other-title{font-size:14px;font-weight:850;margin:18px 0 10px}
+.crop-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.crop{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff}
+.crop strong{font-size:16px;display:block;margin-bottom:5px}
+.crop p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.crop .score{margin-top:9px}
+.warning{background:#fff8e8;border:1px solid #f0e2bd;color:#70572b;border-radius:14px;padding:14px;font-size:12px;line-height:1.6;margin-top:14px}
+.empty{color:var(--muted);font-size:13px}
+footer{text-align:center;color:#87938b;font-size:11px;padding:0 15px 28px}
+@media(max-width:760px){.workspace{grid-template-columns:1fr}.side{order:2}.hero{padding-top:32px}.top{padding-bottom:65px}}
+@media(max-width:430px){.form-card{padding:18px}.grid2,.crop-list{grid-template-columns:1fr}.tag{font-size:10px}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="nav">
+  <div class="logo"><span class="logo-mark">🌱</span><span>AGRISATHI</span></div>
+  <span class="tag">शेतकऱ्यांसाठी पीक मार्गदर्शक</span>
+ </div>
+ <div class="hero">
+  <div class="eyebrow">SMART CROP SELECTOR</div>
+  <h1>या हवामानात<br>काय पेरावे?</h1>
+  <p>तुमच्या शेतातील तापमान, हवेतील आर्द्रता आणि मातीची माहिती भरा. तुमच्यासाठी योग्य ठरू शकणाऱ्या पिकांचे पर्याय पाहा.</p>
+ </div>
+</header>
+<main class="main">
+ <div class="workspace">
+  <section class="card form-card">
+   <div class="card-title"><div><h2>शेताची माहिती</h2><p class="desc">खालील माहिती भरून पीक शिफारस मिळवा.</p></div><span class="step">01 / माहिती</span></div>
+   <div class="grid2">
+    <div class="field"><label for="temp">तापमान <span class="hint">°C</span></label><input id="temp" type="number" min="-5" max="55" step="0.1" placeholder="उदा. 28"></div>
+    <div class="field"><label for="hum">हवेतील आर्द्रता <span class="hint">%</span></label><input id="hum" type="number" min="0" max="100" step="1" placeholder="उदा. 65"></div>
+   </div>
+   <div class="field"><label for="soil">मातीचा प्रकार <span class="hint">निवडा</span></label>
+    <select id="soil"><option value="any">माहित नाही</option><option value="black">काळी माती</option><option value="loam">मध्यम / पोयट्याची माती</option><option value="sandy">वाळूमिश्रित माती</option><option value="clay">चिकण / भारी माती</option></select>
+   </div>
+   <div class="field"><label for="season">पेरणीचा हंगाम <span class="hint">निवडा</span></label>
+    <select id="season"><option value="any">माहित नाही</option><option value="kharif">खरीप</option><option value="rabi">रब्बी</option><option value="zaid">उन्हाळी</option></select>
+   </div>
+   <button class="submit" onclick="suggest()">🌾 माझ्यासाठी कोणते पीक योग्य?</button>
+   <div id="error" role="alert"></div>
+   <section id="results" aria-live="polite">
+    <div class="result-top"><div><div class="result-label">तुमचा पीक अहवाल</div><h2 style="margin-top:4px">पीक निवडीचे परिणाम</h2></div><span class="step">02 / शिफारस</span></div>
+    <div id="best"></div>
+    <div class="other-title">इतर पर्याय</div>
+    <div id="others" class="crop-list"></div>
+    <div class="warning"><b>महत्त्वाचे:</b> ही प्राथमिक, हवामानावर आधारित जुळवणी आहे; हमखास उत्पादनाची हमी किंवा अंतिम कृषी सल्ला नाही. पाऊस, सिंचन, मातीचा pH, निचरा, पाण्याची उपलब्धता, स्थानिक वाण आणि पेरणीची वेळ तपासूनच निर्णय घ्या. पेरणीपूर्वी जवळच्या कृषी विज्ञान केंद्राचा (KVK) किंवा कृषी अधिकाऱ्यांचा सल्ला घ्या.</div>
+   </section>
+  </section>
+  <aside class="card side">
+   <div class="side-icon">🧑‍🌾</div>
+   <h3>योग्य पीक निवडणे सोपे करा</h3>
+   <p>तापमान आणि आर्द्रता ही सुरुवातीची माहिती आहे. माती आणि हंगाम निवडल्यास शिफारस अधिक उपयुक्त ठरू शकते.</p>
+   <div class="tip-list">
+    <div class="tip"><span class="tick">✓</span><span>तापमान शेताजवळ मोजा; घरातील तापमान वापरू नका.</span></div>
+    <div class="tip"><span class="tick">✓</span><span>आर्द्रता म्हणजे हवेतील ओलावा; मातीतील ओलावा नव्हे.</span></div>
+    <div class="tip"><span class="tick">✓</span><span>मातीचा प्रकार माहीत नसेल तर “माहित नाही” निवडा.</span></div>
+   </div>
+  </aside>
+ </div>
+</main>
+<footer>AGRISATHI · पीक निवड सहाय्यक · इंटरनेटशिवायही वापरता येते</footer>
+<script>
+const crops=[
+{name:"कापूस",t:[21,35],h:[40,75],season:["kharif"],soil:["black","loam"],why:"उष्ण हवामानात वाढतो. पाण्याचा योग्य निचरा आणि नियंत्रित ओलावा आवश्यक."},
+{name:"सोयाबीन",t:[20,32],h:[50,85],season:["kharif"],soil:["black","loam"],why:"उष्ण व दमट खरीप हंगाम सामान्यतः अनुकूल. शेतात पाणी साचू देऊ नये."},
+{name:"मका",t:[18,32],h:[40,80],season:["kharif","rabi","zaid"],soil:["loam","black"],why:"मध्यम ते उष्ण तापमान आणि पुरेसा ओलावा असल्यास चांगली वाढ होऊ शकते."},
+{name:"बाजरी",t:[25,38],h:[20,60],season:["kharif","zaid"],soil:["sandy","loam"],why:"उष्ण व तुलनेने कमी आर्द्रतेच्या भागांसाठी उपयुक्त; दुष्काळ सहन करणारे पीक."},
+{name:"ज्वारी",t:[24,35],h:[25,65],season:["kharif","rabi"],soil:["black","loam"],why:"उष्ण हवामानात वाढते आणि काही प्रमाणात कमी पाणी सहन करू शकते."},
+{name:"भात",t:[22,35],h:[65,95],season:["kharif"],soil:["clay","loam"],why:"उष्ण व दमट हवामान अनुकूल; पुरेसे पाणी आणि योग्य पाणी व्यवस्थापन आवश्यक."},
+{name:"गहू",t:[10,25],h:[30,60],season:["rabi"],soil:["loam","black"],why:"थंड ते सौम्य उष्ण हवामानात वाढतो; दाणे भरण्याच्या काळात जास्त उष्णता नुकसानकारक."},
+{name:"हरभरा",t:[10,27],h:[25,60],season:["rabi"],soil:["black","loam"],why:"थंड व तुलनेने कोरड्या हवामानात चांगला येतो; पाणी साचू देऊ नये."},
+{name:"मूग",t:[25,35],h:[40,75],season:["kharif","zaid"],soil:["sandy","loam","black"],why:"उष्ण हंगामातील कमी कालावधीचे कडधान्य पीक; पाण्याचा निचरा आवश्यक."},
+{name:"तूर",t:[20,35],h:[40,75],season:["kharif"],soil:["black","loam"],why:"उष्ण खरीप हंगामात वाढते; चांगला निचरा होणारी माती उपयुक्त."},
+{name:"टोमॅटो",t:[18,30],h:[45,70],season:["kharif","rabi","zaid"],soil:["loam","sandy"],why:"मध्यम तापमान अनुकूल; अतिउष्णता किंवा सतत जास्त आर्द्रतेमुळे रोगांचा धोका वाढू शकतो."},
+{name:"मिरची",t:[20,32],h:[40,70],season:["kharif","rabi"],soil:["loam","sandy"],why:"उष्ण आणि पाणी न साचणाऱ्या जमिनीत वाढते; अतिआर्द्रतेमुळे रोग वाढू शकतात."}
+];
+function fit(value,range,pad){const mid=(range[0]+range[1])/2, half=(range[1]-range[0])/2;return Math.max(0,1-Math.abs(value-mid)/(half+pad))}
+function suggest(){
+ const tv=document.getElementById('temp').value,hv=document.getElementById('hum').value;
+ const err=document.getElementById('error'),res=document.getElementById('results');err.textContent='';res.style.display='none';
+ if(tv===''||hv===''){err.textContent='कृपया तापमान आणि हवेतील आर्द्रता दोन्ही भरा.';return}
+ const t=Number(tv),h=Number(hv),soil=document.getElementById('soil').value,season=document.getElementById('season').value;
+ if(!Number.isFinite(t)||!Number.isFinite(h)||t< -5||t>55||h<0||h>100){err.textContent='तापमान -5 ते 55°C आणि आर्द्रता 0 ते 100% दरम्यान भरा.';return}
+ const ranked=crops.map(c=>{
+  let s=fit(t,c.t,5)+fit(h,c.h,10),n=2;
+  if(season!=='any'){s+=(c.season.includes(season)?1:0);n++}
+  if(soil!=='any'){s+=(c.soil.includes(soil)?1:0);n++}
+  return {...c,score:Math.round(s/n*100)}
+ }).sort((a,b)=>b.score-a.score);
+ const first=ranked[0];
+ document.getElementById('best').innerHTML=`<div class="recommend"><small>सर्वाधिक जुळणारा पर्याय</small><h3>${first.name}</h3><p>${first.why}</p><span class="score">हवामानाशी जुळवणी: ${first.score}%</span></div>`;
+ document.getElementById('others').innerHTML=ranked.slice(1,5).map(c=>`<article class="crop"><strong>${c.name}</strong><p>${c.why}</p><span class="score">जुळवणी ${c.score}%</span></article>`).join('');
+ res.style.display='block';res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
